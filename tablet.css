@@ -59,6 +59,6 @@ h1, .t h2, .t h3 { font-family: "Planner Serif", "Serif Room", Georgia, serif; f
 /* What to take: two wide choices, each with a line about what is in it. */
 .opts.what { grid-template-columns: minmax(0, 1fr); } .opts.what label { justify-items: start; align-content: center; padding: 0.7rem 0.9rem; text-align: left; } .opts.what small { margin-top: 0.15rem; }
 @media (min-width: 40rem) { .opts.what { grid-template-columns: repeat(2, minmax(0, 1fr)); } .opts.what label { align-content: start; } }
-@media (max-width: 39.99rem) { .cmp { table-layout: fixed; } .cmp thead td { width: 23%; } .cmp thead th { width: 19.5%; } .cmp thead th:last-child { width: 38%; } .cmp :is(th, td) { padding-inline: 0 0.4rem; } .cmp :is(th, td):last-child { padding-inline: 0.6rem 0.4rem; } }
+@media (max-width: 39.99rem) { .cmp { table-layout: fixed; } .cmp thead td { width: 25%; } .cmp thead th { width: 23%; font-size: 0.9375rem; } .cmp thead th:nth-child(3) { width: 20%; } .cmp thead th:last-child { width: 32%; } .cmp :is(th, td) { padding-inline: 0 0.4rem; } .cmp :is(th, td):last-child { padding-inline: 0.6rem 0.4rem; } }
 /* The narrowest phones: small enough that the headline keeps its one line also in the stand-in letters, so nothing moves when the real ones come. */
-@media (max-width: 22.99rem) { .stage h1 { font-size: 2rem; } }
+@media (max-width: 22.99rem) { .stage h1 { font-size: 2rem; } .cmp { font-size: 0.875rem; } .cmp thead th { font-size: 0.8125rem; } }
