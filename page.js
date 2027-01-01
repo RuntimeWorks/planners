@@ -64,9 +64,9 @@ for (const box of all("[data-live]")) {
 // The free month: what is picked decides the file. Without this script the button gives the first of them.
 for (const f of all("[data-take]")) {
   const file = $("[data-file]", f), next = $("[data-next]", f)
-  const pick = () => { const v = new FormData(f); file.href = `../free/${f.dataset.take}-2027-${v.get("tablet")}-${v.get("way")}-${v.get("start")}.pdf` }
+  const pick = () => { const v = new FormData(f), what = $('[name="what"]:checked', f); file.href = `../free/${what?.value ?? f.dataset.take}-2027-${v.get("tablet")}-${v.get("way")}-${v.get("start")}.pdf`; if (what) file.textContent = what.dataset.says }
   f.addEventListener("change", pick); f.addEventListener("submit", (e) => e.preventDefault()); pick()
-  file.addEventListener("click", () => { if ($("#february") && f.dataset.take === "January") next.innerHTML = 'January is downloading. <a href="#february">February, too?</a>' })
+  file.addEventListener("click", () => { if ($("#february") && /\/January/.test(file.href)) next.innerHTML = 'January is downloading. <a href="#february">February, too?</a>' })
 }
 
 const tabs = all(".rail a")

@@ -138,3 +138,5 @@ section.part { padding-block: 3.25rem 0; }
   .row textarea { height: calc(6.3rem + 1px); background: linear-gradient(to bottom, transparent calc(2.1rem - 1px), var(--line) calc(2.1rem - 1px), var(--line) 2.1rem, transparent 2.1rem, transparent calc(4.2rem - 1px), var(--line) calc(4.2rem - 1px), var(--line) 4.2rem, transparent 4.2rem) 0 0 / 100% 6.3rem no-repeat; }
   .pick { gap: 0.6rem; } .pick button { min-height: 2.75rem; }
 }
+/* The same soft change of page as on boldsand.com, where the way in is. */
+@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
