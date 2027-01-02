@@ -31,7 +31,11 @@ for (const box of all("[data-live]")) {
   const pic = (n) => `${root}/${n}.webp`
   const fill = () => {
     links.replaceChildren(...d.pages[now].map(([x, y, w, h, to, name], i) => { const b = document.createElement("button"); b.type = "button"; b.tabIndex = i ? -1 : 0; b.style.cssText = `left:${x}%;top:${y}%;width:${w}%;height:${h}%`; b.setAttribute("aria-label", to === d.last ? `${name}, in the whole planner` : name); b.dataset.to = to; return b }))
-    if (now === d.start && !turn) links.querySelector('[aria-label*="January 14"]')?.classList.add("hint")
+    if (now !== d.start || turn) return
+    // One date is marked: today, while today is in the month the page has, by the visitor's own clock; otherwise the 14th.
+    const t = new Date(), day = `${t.toLocaleDateString("en-US", { month: "long" })} ${t.getDate()}`, to = t.getFullYear() === 2027 ? d.names.findIndex((n) => n && /^\w+, /.test(n) && n.replace(/^\w+, /, "") === day) : -1, today = to > 0 && links.querySelector(`[data-to="${to}"]`)
+    ;(today || links.querySelector('[aria-label*="January 14"]'))?.classList.add("hint")
+    if (today) { say.textContent = "This is the planner itself. Tap today."; new Image().src = pic(to) }
   }
   const go = async (to, keys) => {
     if (to === now) return
